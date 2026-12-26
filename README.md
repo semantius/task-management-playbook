@@ -1,8 +1,8 @@
 # Task Management Playbook
 
 Free Task Management playbook skill: give it to Meta Muse, Grok Bot or
-Claude Code and your agent builds it for you: Task, Project, Team, Team
-Member, and more.
+Claude Code and your agent builds it for you: Task, Project, Project
+Section, Team, and more.
 
 Keep your team's tasks in one shared place: who does what, by when, and what
 is done. Your agent builds it as a module on
@@ -14,16 +14,16 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Task Management module. The common setup includes Task tracking,
-Projects, Teams, Project sections, Recurring tasks, Task checklists, Tags,
-Project templates, Milestones, Project members and roles.
+Projects, Project sections, Teams, Checklists, Recurring tasks, Task tags,
+Project members, Custom workflows, Milestones.
 
-Common setup entities: Task, Project, Team, Team Member, Project Section,
-Recurring Task, Checklist Item, Tag, Task Tag, Project Template, Project
-Template Task, Milestone, Project Member.
+Common setup entities: Task, Project, Project Section, Team, Team Member,
+Checklist Item, Recurring Task, Tag, Task Tag, Project Member, Workflow,
+Workflow Status, Milestone.
 
-Also available in the questionnaire: Custom workflows, Project folders, Task
-dependencies, Work by department, Several people on one task, Sprints,
-Portfolios.
+Also available in the questionnaire: Project templates, Project status
+updates, Task dependencies, Time tracking, Sprints, Portfolios, Customer
+projects.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

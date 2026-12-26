@@ -3,11 +3,11 @@ name: task-management-playbook
 description: >-
   Build a free Task Management module on Semantius. Use for requests to build
   a Task Management, task tracking or to-do list system, in any wording.
-  Typical entities: Task, Project, Team, Team Member, Project Section,
-  Recurring Task, Checklist Item, Tag, Task Tag, Project Template, Project
-  Template Task, Milestone, Project Member. Agent-first system of record:
-  entities, relationships, roles, permissions, rules and business logic, from
-  a data model driven by metadata.
+  Typical entities: Task, Project, Project Section, Team, Team Member,
+  Checklist Item, Recurring Task, Tag, Task Tag, Project Member, Workflow,
+  Workflow Status, Milestone. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # Task Management Playbook
@@ -32,46 +32,73 @@ against the user's instance.
 
 **Common:**
 
-- Teams. Entities: Team, Team Member.
 - Project sections. Entities: Project Section, Project.
+- Teams. Entities: Team, Team Member.
+- Checklists. Entities: Checklist Item.
 - Recurring tasks. Entities: Recurring Task.
-- Task checklists. Entities: Checklist Item.
-- Tags. Entities: Tag, Task Tag.
-- Project templates. Entities: Project Template, Project Template Task,
-  Project.
+- Task tags. Entities: Tag, Task Tag.
+- Project members. Entities: Project Member, Project. Enums: Project Role.
+- Custom workflows. Entities: Workflow, Workflow Status.
 - Milestones. Entities: Milestone, Project.
-- Project members and roles. Entities: Project Member, Project. Enums:
-  Project Role.
 
 **Also available:**
 
-- Custom workflows. Entities: Workflow, Workflow Step, Project.
-- Project folders. Entities: Project Folder, Project.
+- Project templates. Entities: Project Template, Project Template Task,
+  Project.
+- Project status updates. Entities: Project Status Update, Project.
 - Task dependencies. Entities: Task Dependency.
-- Work by department. Entities: Department.
-- Several people on one task. Entities: Task Assignment.
-- Sprints. Entities: Sprint, Team.
+- Time tracking. Entities: Time Entry. Enums: Time Category.
+- Sprints. Entities: Sprint.
 - Portfolios. Entities: Portfolio, Project.
+- Customer projects. Entities: Customer, Project.
+
+**Automations and requirements (not part of the build):**
+
+What has to happen besides people entering records. An integration brings
+data from another system or sends it there. An automation repeats, or
+follows from a change in another record. A feature with either works without
+it, with records entered by hand. A requirement is a tool that Semantius
+does not have, and without it the feature does nothing. Set none of them up
+during the build. Step 5 writes them down for the user.
+
+- Recurring tasks: automation, create the next task when the schedule says
+  it is due.
+- Project templates: automation, when a project starts from a template,
+  create its tasks.
+- Task dependencies: automation, when a task's dates move, move the dates
+  of the tasks that wait for it.
+- Customer projects: integration, keep the clients in sync with the CRM
+  system.
 
 **On request:**
 
-These features are not part of the setup or the questionnaire. Do not offer
-them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point. Reuse the ones
-the module already has.
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
 
-- Work for customers. Entities: Customer.
+- Work by department. Entities: Department, Project.
+- Personal priorities. Entities: Personal Priority.
+- Task types. Entities: Task Type.
 - Task templates. Entities: Task Template.
-- Time tracking. Entities: Time Entry.
+- Task approvals. Entities: Task Approval.
+- Checklist templates. Entities: Checklist Item, Checklist Template,
+  Checklist Template Item.
 - Goals. Entities: Goal, Project.
 - Meeting action items. Entities: Meeting.
-- Task approvals. Entities: Task Approval.
-- Task templates with steps. Entities: Checklist Item, Task Template, Task
-  Template Step.
+- Project budgets. Entities: Project, Project Budget, Time Entry.
+- Several people on one task. Entities: Task Assignment.
+- Task templates with checklists. Entities: Checklist Item, Task Template,
+  Template Checklist Item.
 - Tasks in several projects. Entities: Project, Project Task Placement.
+- Work calendars. Entities: Holiday, Work Schedule.
 - Workload planning. Entities: Work Capacity.
-- Booking people for projects. Entities: Project, Project Booking.
+- Key results. Entities: Goal, Key Result.
+- Projects in several portfolios. Entities: Portfolio, Portfolio Project,
+  Project.
+- Resource booking. Entities: Project, Resource Booking.
 - Timesheet approval. Entities: Time Entry, Timesheet.
+- Projects under several goals. Entities: Goal, Goal Project, Project.
 
 **Related domains:**
 
@@ -80,17 +107,17 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Human Resources and Payroll (Department)
-- Project Accounting and Billing (Customer, Department)
-- Customer Support (Customer, Department)
+- Help Desk (Customer, Department)
+- Human Resources (Department, Holiday)
+- Payroll (Customer, Department, Holiday)
 - Customer Relationship Management (Customer)
-- Document and Knowledge Management
+- Project Accounting (Customer, Department)
+- Document Management
 - Software Development
-- Resource Planning
 - Work Management (Project, Tag, Task, Team, Team Member)
 
-Similar products: Asana, ClickUp, monday.com, Trello, Wrike, Smartsheet,
-Microsoft Planner.
+Similar products: Asana, ClickUp, monday.com, Wrike, Smartsheet, Microsoft
+Planner, Trello.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -152,25 +179,29 @@ up front.
 3. **Questionnaire or common setup.** The features above decide the
    scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
    First read the initial request against the features above. A feature the
    request already asks for or rules out is taken as answered and is not
    asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common setup now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   Work by department, Personal priorities, Task types, Task templates, Task
+   approvals and 14 more. Just ask if you want to see the full list." This
+   is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Teams, Project sections, Recurring
-   tasks, Task checklists, Tags, Project templates, Milestones, Project
-   members and roles), and apply any feature choices already named in the
-   request. Also available features (Custom workflows, Project folders, Task
-   dependencies, Work by department, Several people on one task, Sprints,
-   Portfolios) are included only when the request or questionnaire chooses
+   core features and the common features (Project sections, Teams,
+   Checklists, Recurring tasks, Task tags, Project members, Custom
+   workflows, Milestones), and apply any feature choices already named in
+   the request. Also available features (Project templates, Project status
+   updates, Task dependencies, Time tracking, Sprints, Portfolios, Customer
+   projects) are included only when the request or questionnaire chooses
    them.
 
    If the user chooses the questionnaire, ask which features to include, in
@@ -206,3 +237,19 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `task-management-automations-requirements.md`
+   for the included features listed under "Automations and requirements", in
+   the folder you work in, or hand it to the user as a file when there is
+   none. For each one: the kind, what has to happen, which entities it
+   writes to, how the work is done by hand until then, and what is to be
+   decided (the tool, the connection, how often). Set nothing up and ask
+   nothing. When no included feature is listed there, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without the integrations and automations.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
