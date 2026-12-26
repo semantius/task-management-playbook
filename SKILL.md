@@ -3,9 +3,9 @@ name: task-management-playbook
 description: >-
   Build a free Task Management module on Semantius. Use for requests to build
   a Task Management, task tracking or to-do list system, in any wording.
-  Typical entities: Task, Project, Project Section, Team, Team Member,
-  Checklist Item, Recurring Task, Tag, Task Tag, Project Member, Workflow,
-  Workflow Status, Milestone. Agent-first system of record: entities,
+  Typical entities: Task, Project, Team, Team Member, Recurring Task, Project
+  Section, Checklist Item, Tag, Task Tag, Project Member, Project Template,
+  Project Template Task, Milestone. Agent-first system of record: entities,
   relationships, roles, permissions, rules and business logic, from a data
   model driven by metadata.
 ---
@@ -32,25 +32,24 @@ against the user's instance.
 
 **Common:**
 
-- Project sections. Entities: Project Section, Project.
 - Teams. Entities: Team, Team Member.
-- Checklists. Entities: Checklist Item.
 - Recurring tasks. Entities: Recurring Task.
+- Project sections. Entities: Project Section, Project.
+- Checklists. Entities: Checklist Item.
 - Task tags. Entities: Tag, Task Tag.
 - Project members. Entities: Project Member, Project. Enums: Project Role.
-- Custom workflows. Entities: Workflow, Workflow Status.
+- Project templates. Entities: Project Template, Project Template Task,
+  Project.
 - Milestones. Entities: Milestone, Project.
 
 **Also available:**
 
-- Project templates. Entities: Project Template, Project Template Task,
-  Project.
 - Project status updates. Entities: Project Status Update, Project.
 - Task dependencies. Entities: Task Dependency.
+- Several people on one task. Entities: Task Assignment.
+- Task approvals. Entities: Task Approval.
 - Time tracking. Entities: Time Entry. Enums: Time Category.
-- Sprints. Entities: Sprint.
-- Portfolios. Entities: Portfolio, Project.
-- Customer projects. Entities: Customer, Project.
+- Task templates. Entities: Task Template.
 
 **Automations and requirements (not part of the build):**
 
@@ -67,8 +66,10 @@ during the build. Step 5 writes them down for the user.
   create its tasks.
 - Task dependencies: automation, when a task's dates move, move the dates
   of the tasks that wait for it.
-- Customer projects: integration, keep the clients in sync with the CRM
-  system.
+- Task approvals: automation, when all approvers have decided, move the
+  task on or send it back to its assignee.
+- Task templates: automation, when a task is started from a template, copy
+  its content into the new task.
 
 **On request:**
 
@@ -77,28 +78,31 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Work by department. Entities: Department, Project.
-- Personal priorities. Entities: Personal Priority.
+- Customer projects. Entities: Customer, Project.
+- Portfolios. Entities: Portfolio, Project.
+- Custom workflows. Entities: Project, Workflow, Workflow Status.
+- Goals. Entities: Goal, Project.
 - Task types. Entities: Task Type.
-- Task templates. Entities: Task Template.
-- Task approvals. Entities: Task Approval.
+- Work by department. Entities: Department, Project.
+- Sprints. Entities: Sprint.
+- Workload planning. Entities: Time Off, Work Capacity.
+- Personal priorities. Entities: Personal Priority.
+- Work calendars. Entities: Holiday, Work Schedule.
+- Meeting action items. Entities: Meeting.
 - Checklist templates. Entities: Checklist Item, Checklist Template,
   Checklist Template Item.
-- Goals. Entities: Goal, Project.
-- Meeting action items. Entities: Meeting.
 - Project budgets. Entities: Project, Project Budget, Time Entry.
-- Several people on one task. Entities: Task Assignment.
-- Task templates with checklists. Entities: Checklist Item, Task Template,
-  Template Checklist Item.
-- Tasks in several projects. Entities: Project, Project Task Placement.
-- Work calendars. Entities: Holiday, Work Schedule.
-- Workload planning. Entities: Work Capacity.
+- Tasks in several projects. Entities: Project, Project Task.
+- Project risks. Entities: Project, Project Risk.
+- Resource booking. Entities: Project, Resource Booking.
+- Tasks by location. Entities: Location.
+- Timesheet approval. Entities: Time Entry, Timesheet.
 - Key results. Entities: Goal, Key Result.
+- Project budgets in money. Entities: Hourly Rate, Project, Project
+  Budget, Time Entry.
 - Projects in several portfolios. Entities: Portfolio, Portfolio Project,
   Project.
-- Resource booking. Entities: Project, Resource Booking.
-- Timesheet approval. Entities: Time Entry, Timesheet.
-- Projects under several goals. Entities: Goal, Goal Project, Project.
+- Projects with several goals. Entities: Goal, Goal Project, Project.
 
 **Related domains:**
 
@@ -108,8 +112,9 @@ exist on the instance, also under another name: look for it first and link
 to it.
 
 - Help Desk (Customer, Department)
-- Human Resources (Department, Holiday)
-- Payroll (Customer, Department, Holiday)
+- Human Resources (Department, Holiday, Location, Time Off)
+- Payroll and Attendance (Customer, Department, Holiday, Location, Time
+  Off)
 - Customer Relationship Management (Customer)
 - Project Accounting (Customer, Department)
 - Document Management
@@ -191,17 +196,17 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Work by department, Personal priorities, Task types, Task templates, Task
-   approvals and 14 more. Just ask if you want to see the full list." This
-   is information, not a question.
+   Customer projects, Portfolios, Custom workflows, Goals, Task types and 17
+   more. Just ask if you want to see the full list." This is information,
+   not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Project sections, Teams,
-   Checklists, Recurring tasks, Task tags, Project members, Custom
-   workflows, Milestones), and apply any feature choices already named in
-   the request. Also available features (Project templates, Project status
-   updates, Task dependencies, Time tracking, Sprints, Portfolios, Customer
-   projects) are included only when the request or questionnaire chooses
+   core features and the common features (Teams, Recurring tasks, Project
+   sections, Checklists, Task tags, Project members, Project templates,
+   Milestones), and apply any feature choices already named in the request.
+   Also available features (Project status updates, Task dependencies,
+   Several people on one task, Task approvals, Time tracking, Task
+   templates) are included only when the request or questionnaire chooses
    them.
 
    If the user chooses the questionnaire, ask which features to include, in
